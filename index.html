@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amaze · How to use Claude</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E42;
+    --blue: #1A6CF6;
+    --blue-light: #EBF2FF;
+    --blue-mid: #C2D9FF;
+    --accent: #F5A623;
+    --accent-light: #FFF4E0;
+    --green: #1A8C5B;
+    --green-light: #E6F7F0;
+    --red: #D63B3B;
+    --red-light: #FDEAEA;
+    --text: #0D1B2A;
+    --text-mid: #3D5166;
+    --text-soft: #7A8E9E;
+    --border: #E2E8F0;
+    --bg: #F7F9FC;
+    --surface: #FFFFFF;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(247,249,252,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-soft);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { background: var(--blue-light); color: var(--blue); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,108,246,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(26,108,246,0.15);
+    border: 1px solid rgba(26,108,246,0.3);
+    color: #7BB3FF;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+  }
+  .hero-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: #8BA8C4;
+    max-width: 560px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-num {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: #5E7A96;
+    font-weight: 300;
+  }
+
+  /* MAIN CONTENT */
+  main { max-width: 900px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+
+  .section { margin-bottom: 4rem; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--blue);
+    background: var(--blue-light);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  .section-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+
+  /* METHOD STEPS */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .step:hover { box-shadow: 0 4px 20px rgba(13,27,42,0.08); transform: translateY(-2px); }
+  .step-icon {
+    width: 36px; height: 36px;
+    background: var(--blue-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .step-icon svg { width: 18px; height: 18px; }
+  .step-n {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-soft);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .step h3 { font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+  .step p { font-size: 12px; color: var(--text-mid); line-height: 1.55; }
+  .step-connector {
+    position: absolute;
+    right: -8px; top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px;
+    color: var(--text-soft);
+    z-index: 1;
+  }
+
+  /* PROMPT CARDS */
+  .prompts-grid { display: flex; flex-direction: column; gap: 10px; }
+  .prompt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .prompt-card:hover { box-shadow: 0 2px 12px rgba(13,27,42,0.06); }
+  .prompt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+  }
+  .prompt-header-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tag-ops { background: #EBF2FF; color: #1251B5; }
+  .tag-finance { background: #E6F7F0; color: #0D6642; }
+  .tag-mkt { background: #FFF4E0; color: #8A5700; }
+  .tag-doc { background: #F3EEFF; color: #5B2BC4; }
+  .tag-universal { background: #F0F4F8; color: #3D5166; }
+
+  .prompt-name { font-size: 13px; font-weight: 500; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prompt-toggle {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.25s, background 0.2s;
+  }
+  .prompt-toggle svg { width: 10px; height: 10px; transition: transform 0.25s; }
+  .prompt-card.open .prompt-toggle { background: var(--blue-light); border-color: var(--blue-mid); }
+  .prompt-card.open .prompt-toggle svg { transform: rotate(180deg); }
+
+  .prompt-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .prompt-card.open .prompt-body { display: block; }
+  .prompt-hint {
+    font-size: 12px;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .prompt-text {
+    background: #F0F4F8;
+    border-left: 3px solid var(--blue);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 14px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--navy);
+    line-height: 1.75;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .prompt-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; flex-wrap: wrap; gap: 8px; }
+  .prompt-tip {
+    font-size: 11px;
+    color: var(--text-soft);
+    line-height: 1.5;
+    flex: 1;
+  }
+  .copy-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { background: var(--blue-light); border-color: var(--blue-mid); color: var(--blue); }
+  .copy-btn.copied { background: var(--green-light); border-color: #A3D9C3; color: var(--green); }
+
+  /* RULES */
+  .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rules-col { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; }
+  .rules-col-head {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .do-head { color: var(--green); }
+  .dont-head { color: var(--red); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .dot-green { background: var(--green); }
+  .dot-red { background: var(--red); }
+  .rules-list { list-style: none; }
+  .rules-list li {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.55;
+    padding: 6px 0 6px 18px;
+    position: relative;
+    border-bottom: 1px solid var(--bg);
+  }
+  .rules-list li:last-child { border-bottom: none; }
+  .rules-list li::before {
+    position: absolute;
+    left: 0; top: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .do-list li::before { content: '✓'; color: var(--green); }
+  .dont-list li::before { content: '✕'; color: var(--red); }
+
+  /* CONTEXT BOX */
+  .context-box {
+    background: var(--navy);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .context-box::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(26,108,246,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .context-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5E7A96;
+    margin-bottom: 8px;
+  }
+  .context-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+  }
+  .context-desc {
+    font-size: 13px;
+    color: #8BA8C4;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+    max-width: 560px;
+  }
+  .context-snippet {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: #C2D9FF;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+  .context-snippet strong { color: var(--accent); font-weight: 500; }
+  .context-copy {
+    margin-top: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.07);
+    color: #C2D9FF;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .context-copy:hover { background: rgba(26,108,246,0.25); border-color: rgba(26,108,246,0.5); color: #fff; }
+  .context-copy.copied { background: rgba(26,140,91,0.25); border-color: rgba(26,140,91,0.5); color: #7DDAB5; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+  .footer-inner { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .footer-text { font-size: 12px; color: var(--text-soft); }
+  .footer-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-soft); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .step, .prompt-card, .rules-col { animation: fadeUp 0.4s ease both; }
+  .step:nth-child(1) { animation-delay: 0.05s; }
+  .step:nth-child(2) { animation-delay: 0.1s; }
+  .step:nth-child(3) { animation-delay: 0.15s; }
+  .step:nth-child(4) { animation-delay: 0.2s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+    .rules-grid { grid-template-columns: 1fr; }
+    .step-connector { display: none; }
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    main { padding: 2rem 1.25rem 4rem; }
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.25rem; }
+  }
+  @media (max-width: 400px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Amaze <span>·</span> Claude Guide</div>
+    <div class="nav-links">
+      <a onclick="goTo('method')">Method</a>
+      <a onclick="goTo('prompts')">Prompts</a>
+      <a onclick="goTo('context')">Context</a>
+      <a onclick="goTo('rules')">Rules</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Amaze Business · Internal Guide</div>
+    <h1 class="hero-title">Using Claude for<br><em>your daily work</em></h1>
+    <p class="hero-sub">A practical guide for every team member. No coding, no technical knowledge required — just a clear way to ask.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">steps, always the same</span></div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">ready-to-use prompts</span></div>
+      <div class="stat"><span class="stat-num">1</span><span class="stat-label">context block to copy</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- METHOD -->
+  <section class="section" id="method">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">The method — same every time</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1A6CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="step-n">STEP 01</div>
+        <h3>Give context</h3>
+        <p>Tell Claude who you are, which system you're working in, and what the data or task is about. One paragraph is enough.</p>
+        <div class="step-connector">›</div>
+      </div>
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1A6CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <div class="step-n">STEP 02</div>
+        <h3>Show the structure</h3>
+        <p>Paste a sample of your file, describe the columns, or attach the export. Claude needs to see what it is working with.</p>
+        <div class="step-connector">›</div>
+      </div>
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1A6CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="step-n">STEP 03</div>
+        <h3>Describe the output</h3>
+        <p>Say exactly what you want back — a clean table, a flagged list, a formatted summary, or a tool you can reuse tomorrow.</p>
+        <div class="step-connector">›</div>
+      </div>
+      <div class="step">
+        <div class="step-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1A6CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="step-n">STEP 04</div>
+        <h3>Ask for a tool</h3>
+        <p>Ask for an HTML file you can open in your browser and reuse — not just a one-time answer. Save the file and you own it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEXT -->
+  <section class="section" id="context">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Always start with this context block</h2>
+    </div>
+    <div class="context-box">
+      <div class="context-label">Copy · paste · send — before every new task</div>
+      <div class="context-title">Your Amaze context block</div>
+      <div class="context-desc">Paste this at the top of every new Claude chat before describing your task. It gives Claude everything it needs to know about Amaze so you don't have to re-explain every time.</div>
+      <div class="context-snippet" id="context-block"><strong>Context:</strong> I work at Amaze Business, an ecommerce company operating across the CEE region. We manage orders through BaseLinker across multiple sales channels: shop, emagro, allegro, empik. Our database is AmazeDB on Azure SQL. Orders can be in currencies HUF, PLN, RON or EUR depending on the channel and country. We are a small team and I am not a developer.
+
+<strong>My task:</strong> [describe what you need here]</div>
+      <button class="context-copy" id="ctx-copy-btn" onclick="copyContext()">Copy context block</button>
+    </div>
+  </section>
+
+  <!-- PROMPTS -->
+  <section class="section" id="prompts">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Ready-to-use prompts</h2>
+    </div>
+    <div class="prompts-grid" id="prompts-container">
+
+      <div class="prompt-card" id="p1">
+        <div class="prompt-header" onclick="togglePrompt('p1')">
+          <div class="prompt-header-left">
+            <span class="tag tag-universal">Universal</span>
+            <span class="prompt-name">Build me a reusable tool from any task</span>
+          </div>
+          <div class="prompt-toggle"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+        <div class="prompt-body">
+          <p class="prompt-hint">Use this as your starting point for anything. Fill in the three blanks and Claude will build a browser tool you can reuse.</p>
+          <div class="prompt-text" id="pt1">I work at Amaze Business. I need a reusable HTML tool I can open in any browser with no installation.
+
+The task: [describe what the tool should do in plain language]
+
+Input: [describe what you will paste or upload — e.g. a CSV export, a list of IDs, a table copied from Excel]
+
+Output: [describe what you want to see — a clean table, a flagged list, a summary, a formatted report]
+
+Build this as a single HTML file with a paste or upload area, a Run button, and a Download button for the result.</div>
+          <div class="prompt-footer">
+            <span class="prompt-tip">The most versatile prompt. Start here if you are not sure which one to use.</span>
+            <button class="copy-btn" onclick="copyPrompt('pt1', this)">Copy prompt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-card" id="p2">
+        <div class="prompt-header" onclick="togglePrompt('p2')">
+          <div class="prompt-header-left">
+            <span class="tag tag-ops">Operations</span>
+            <span class="prompt-name">Clean and check an order export</span>
+          </div>
+          <div class="prompt-toggle"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+        <div class="prompt-body">
+          <p class="prompt-hint">For any BaseLinker order export. Flags duplicates, wrong currencies, missing fields, and stuck orders automatically.</p>
+          <div class="prompt-text" id="pt2">I work at Amaze Business. I am attaching a BaseLinker order export. Please check this data for the following issues and give me a flagged report:
+
+1. Duplicate order IDs
+2. Orders where currency does not match the expected currency for that country (e.g. HUF for Hungary, PLN for Poland)
+3. Orders with a missing or blank order source
+4. Orders that have been in the same status for more than 3 days
+
+Return an HTML page with a summary at the top and a filterable table of flagged rows below.</div>
+          <div class="prompt-footer">
+            <span class="prompt-tip">Attach your export file before sending — Claude will adapt to your actual columns.</span>
+            <button class="copy-btn" onclick="copyPrompt('pt2', this)">Copy prompt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-card" id="p3">
+        <div class="prompt-header" onclick="togglePrompt('p3')">
+          <div class="prompt-header-left">
+            <span class="tag tag-finance">Finance</span>
+            <span class="prompt-name">Reconciliation — match payments to orders</span>
+          </div>
+          <div class="prompt-toggle"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+        <div class="prompt-body">
+          <p class="prompt-hint">Paste two exports — one from your payment provider, one from BaseLinker — and Claude will match them and flag anything unmatched.</p>
+          <div class="prompt-text" id="pt3">I work at Amaze Business. I have two exports I need to reconcile:
+
+1. Payment provider export — columns include: payment_ref, amount, currency, date
+2. BaseLinker order export — columns include: order_id, payment_ref, total_value, currency, status
+
+Please build an HTML tool that:
+- Lets me upload or paste both files
+- Matches rows by payment_ref
+- Shows matched pairs in green and unmatched rows in red
+- Calculates the total matched value vs total unmatched value
+- Has a Download button for the exceptions report</div>
+          <div class="prompt-footer">
+            <span class="prompt-tip">Works for any two files that share a common reference column — not just payments.</span>
+            <button class="copy-btn" onclick="copyPrompt('pt3', this)">Copy prompt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-card" id="p4">
+        <div class="prompt-header" onclick="togglePrompt('p4')">
+          <div class="prompt-header-left">
+            <span class="tag tag-mkt">Marketing</span>
+            <span class="prompt-name">Summarise channel performance from order data</span>
+          </div>
+          <div class="prompt-toggle"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+        <div class="prompt-body">
+          <p class="prompt-hint">Turns a raw order export into a channel breakdown showing volume, value, and share per source.</p>
+          <div class="prompt-text" id="pt4">I work at Amaze Business. I have an order export with columns: order_id, account, date_confirmed, order_source, currency, total_value.
+
+Please build an HTML dashboard that:
+- Lets me paste or upload this CSV
+- Shows order count and total value grouped by order_source (shop, allegro, emagro, empik)
+- Splits results by country side by side
+- Shows percentage share per channel
+- Has a date range filter for this week / this month / custom
+
+Use a clean, visual layout with numbers I can screenshot for a report.</div>
+          <div class="prompt-footer">
+            <span class="prompt-tip">Screenshot the result directly — it is formatted to look good in a presentation.</span>
+            <button class="copy-btn" onclick="copyPrompt('pt4', this)">Copy prompt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-card" id="p5">
+        <div class="prompt-header" onclick="togglePrompt('p5')">
+          <div class="prompt-header-left">
+            <span class="tag tag-doc">Document</span>
+            <span class="prompt-name">Turn rough notes into a structured document</span>
+          </div>
+          <div class="prompt-toggle"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+        <div class="prompt-body">
+          <p class="prompt-hint">Paste rough meeting notes, voice note transcripts, or bullet points — get back a clean, shareable document.</p>
+          <div class="prompt-text" id="pt5">I work at Amaze Business. Below are my rough notes from [meeting / sprint review / process discussion].
+
+Please turn these into a clean internal document with:
+- A short summary at the top (3 sentences maximum)
+- Key decisions made
+- Open questions or blockers
+- Next steps with owners if mentioned
+
+Keep the tone professional but direct. We are a small team — no corporate filler.
+
+[paste your notes here]</div>
+          <div class="prompt-footer">
+            <span class="prompt-tip">Works for WhatsApp voice note transcripts too — paste the auto-transcription as-is.</span>
+            <button class="copy-btn" onclick="copyPrompt('pt5', this)">Copy prompt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-card" id="p6">
+        <div class="prompt-header" onclick="togglePrompt('p6')">
+          <div class="prompt-header-left">
+            <span class="tag tag-ops">Operations</span>
+            <span class="prompt-name">Extract a B2B order from an incoming email</span>
+          </div>
+          <div class="prompt-toggle"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+        <div class="prompt-body">
+          <p class="prompt-hint">Paste a B2B order email and get back all the fields structured and ready to enter into BaseLinker.</p>
+          <div class="prompt-text" id="pt6">I work at Amaze Business. Below is a B2B order email I received. Please extract all order information and return it in a structured table with these fields:
+
+- Company name
+- VAT number
+- Delivery address
+- Product name(s)
+- SKU(s) if mentioned
+- Quantity per product
+- Requested delivery date if mentioned
+- Currency
+- Any special instructions
+
+If any required field is missing from the email, mark it as MISSING in red so I know what to follow up on.
+
+[paste the email here]</div>
+          <div class="prompt-footer">
+            <span class="prompt-tip">Copy the output table directly into BaseLinker. Flag any MISSING fields before confirming the order.</span>
+            <button class="copy-btn" onclick="copyPrompt('pt6', this)">Copy prompt</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="section" id="rules">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Rules that make the difference</h2>
+    </div>
+    <div class="rules-grid">
+      <div class="rules-col">
+        <div class="rules-col-head do-head"><span class="dot dot-green"></span> Do</div>
+        <ul class="rules-list do-list">
+          <li>Always paste the context block at the start of a new chat</li>
+          <li>Attach the actual file when you have one — Claude adapts to your columns automatically</li>
+          <li>Ask for one thing at a time — one tool, one report, one task per message</li>
+          <li>Say "build me an HTML file" when you want something you can reuse</li>
+          <li>Iterate — just say "that's close, change X to Y" and it will fix it</li>
+          <li>Start a fresh chat for each new unrelated task</li>
+          <li>Ask Claude to explain something if the output looks wrong</li>
+        </ul>
+      </div>
+      <div class="rules-col">
+        <div class="rules-col-head dont-head"><span class="dot dot-red"></span> Don't</div>
+        <ul class="rules-list dont-list">
+          <li>Don't ask a vague question and expect a specific tool back</li>
+          <li>Don't paste 5 different tasks in one message</li>
+          <li>Don't assume Claude remembers your previous conversations — it does not</li>
+          <li>Don't accept output that is not quite right — it takes 10 seconds to ask for a fix</li>
+          <li>Don't share passwords, API keys, or sensitive credentials in the chat</li>
+          <li>Don't use Claude for final financial decisions — always verify the numbers yourself</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-text">Amaze Business · Internal use only · 2025</span>
+    <span class="footer-tag">Built by Finance & Control</span>
+  </div>
+</footer>
+
+<script>
+  function goTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function togglePrompt(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  function copyPrompt(textId, btn) {
+    const text = document.getElementById(textId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy prompt';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  function copyContext() {
+    const text = document.getElementById('context-block').innerText;
+    const btn = document.getElementById('ctx-copy-btn');
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy context block';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
