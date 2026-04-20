@@ -47,6 +47,9 @@
   --prompt-bg: rgba(0,0,0,0.03);
 }
 
+.script-note-label{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;}
+[data-theme="dark"] .script-note-label{color:var(--sa)}
+[data-theme="light"] .script-note-label{color:#7A5200}
 html{scroll-behavior:smooth}
 body{
   font-family:'Roboto',sans-serif;
@@ -327,7 +330,7 @@ footer{
         <a onclick="goTo('method')">Method</a>
         <a onclick="goTo('prompts')">Prompts</a>
         <a onclick="goTo('context')">Context</a>
-        <a onclick="goTo('rules')">Rules</a>
+        <a onclick="goTo('scripts')">Scripts</a><a onclick="goTo('rules')">Rules</a>
       </div>
       <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode"></button>
     </div>
@@ -347,7 +350,7 @@ footer{
       <p class="hero-sub">A practical guide for every team member. No coding, no technical knowledge required — just a clear way to ask.</p>
       <div class="hero-stats">
         <div class="stat"><div class="stat-num">4</div><div class="stat-label">steps always the same</div></div>
-        <div class="stat"><div class="stat-num">6</div><div class="stat-label">ready-to-use prompts</div></div>
+        <div class="stat"><div class="stat-num">7</div><div class="stat-label">ready-to-use prompts</div></div>
         <div class="stat"><div class="stat-num">1</div><div class="stat-label">context block to copy</div></div>
       </div>
     </div>
@@ -545,11 +548,102 @@ If any required field is missing from the email, mark it as MISSING in red so I 
           </div>
         </div>
       </div>
+
+      <div class="pc" id="p7">
+        <div class="pc-head" onclick="tp('p7')">
+          <div class="pc-left">
+            <span class="tag tag-ops">Operations</span>
+            <span class="pc-name">Auto-forward invoice emails to accounting</span>
+          </div>
+          <div class="pc-chev"><svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></div>
+        </div>
+        <div class="pc-body">
+          <p class="pc-hint">Sets up automatic Gmail forwarding for invoice emails. Known senders get forwarded immediately. Unknown senders get flagged for review. A daily summary is sent to your inbox.</p>
+          <div class="pc-text" id="pt7">I need a Gmail Apps Script that automatically forwards invoice PDF attachments to our accounting system.
+
+Rules:
+- Known senders (list them) → forward PDF immediately to: [accounting email]
+- Unknown senders with PDF attachments → flag for manual review, do NOT forward
+- Run daily and send a summary email to [my email] showing: how many forwarded, how many flagged for review, any failures
+
+The script should:
+- Only process emails from the last 2 days to avoid duplicates
+- Label processed emails so they are not processed again
+- Never forward the same attachment twice
+- Handle errors gracefully and include them in the summary
+
+Known senders to forward automatically:
+[paste your list of trusted invoice sender emails here]
+
+Build this as a complete Google Apps Script I can paste into script.google.com and run on a daily trigger.</div>
+          <div class="pc-foot">
+            <span class="pc-tip">In Google Apps Script: paste the code, save, then set a time-driven trigger to run daily at your preferred time.</span>
+            <button class="cbtn" onclick="cp('pt7',this)">Copy prompt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="scripts">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">How to run a script — step by step</h2></div>
+
+    <div class="ctx-box">
+      <div class="ctx-label">Google Apps Script · No installation needed · Runs in your browser</div>
+      <div class="ctx-title">What is a script and why use one?</div>
+      <div class="ctx-desc">A script is a small piece of code that automates something you would otherwise do manually — like forwarding emails, processing a spreadsheet, or sending a daily report. Google Apps Script runs directly inside Google's tools (Gmail, Sheets, Drive) and you access it through your browser. You don't need to install anything.</div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border-radius:6px;overflow:hidden;margin-bottom:1.5rem;">
+
+        <div style="background:var(--bg3);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;color:var(--es);margin-bottom:8px;">STEP 01</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:0.02em;">Open Apps Script</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.65;">Go to <span style="font-family:'DM Mono',monospace;color:var(--gc);font-size:11px;">script.google.com</span> in your browser and sign in with your Amaze Google account.</div>
+        </div>
+
+        <div style="background:var(--bg3);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;color:var(--es);margin-bottom:8px;">STEP 02</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:0.02em;">Create a new project</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.65;">Click <strong style="color:var(--text);">New project</strong> in the top left. You will see a code editor with some placeholder text already in it.</div>
+        </div>
+
+        <div style="background:var(--bg3);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;color:var(--es);margin-bottom:8px;">STEP 03</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:0.02em;">Paste the code</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.65;">Select all the existing text in the editor (<strong style="color:var(--text);">Ctrl+A</strong>), delete it, then paste the script you got from Claude.</div>
+        </div>
+
+        <div style="background:var(--bg3);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;color:var(--es);margin-bottom:8px;">STEP 04</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:0.02em;">Save the project</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.65;">Press <strong style="color:var(--text);">Ctrl+S</strong> or click the save icon. Give the project a clear name like <em style="color:var(--text2);">Invoice Forwarder</em>.</div>
+        </div>
+
+        <div style="background:var(--bg3);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;color:var(--es);margin-bottom:8px;">STEP 05</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:0.02em;">Run it once manually</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.65;">Click the <strong style="color:var(--text);">Run</strong> button (the triangle ▶). Google will ask you to authorise access to your Gmail — click through and accept.</div>
+        </div>
+
+        <div style="background:var(--bg3);padding:1.25rem;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;color:var(--es);margin-bottom:8px;">STEP 06</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:0.02em;">Set a daily trigger</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.65;">Click the <strong style="color:var(--text);">clock icon</strong> (Triggers) in the left sidebar → Add trigger → choose your function → set to <em style="color:var(--text2);">Time-driven → Day timer</em>.</div>
+        </div>
+
+      </div>
+
+      <div style="background:rgba(255,202,16,0.07);border:1px solid rgba(255,202,16,0.2);border-left:3px solid var(--sa);border-radius:0 6px 6px 0;padding:12px 16px;">
+        <div class="script-note-label">Good to know</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.7;">When Google asks "This app isn't verified" during authorisation — this is normal for personal scripts. Click <strong style="color:var(--text);">Advanced</strong> then <strong style="color:var(--text);">Go to [project name] (unsafe)</strong> to proceed. It is safe because you are running your own code.</div>
+      </div>
+
     </div>
   </section>
 
   <section class="section" id="rules">
-    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Rules that make the difference</h2></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Rules that make the difference</h2></div>
     <div class="rules-grid">
       <div class="rules-col">
         <div class="rules-col-head do-head"><span class="dot dot-g"></span>Do</div>
